@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dino's Pizza Stovner - Pizza & Kebab</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Top Header -->
+    <div class="top-header">
+        <div class="container">
+            <div class="contact-info">
+                <span>📞 <a href="tel:+4712345678">22 22 22 22</a></span>
+                <span>🕐 Åpent alle dager 11:00-23:00</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <h1>DINO'S PIZZA STOVNER</h1>
+                <p>Pizza • Kebab • Burger</p>
+            </div>
+            <nav class="main-nav">
+                <a href="#menu">Meny</a>
+                <a href="#about">Om Oss</a>
+                <a href="#contact">Kontakt</a>
+                <a href="#order" class="order-btn">Bestill Online</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>BESTE PIZZA I STOVNER</h2>
+            <p>Ferske råvarer • Rask levering • God pris</p>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn-primary">Se Meny</a>
+                <a href="#order" class="btn-secondary">Bestill Nå</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu-section">
+        <div class="container">
+            <h2>Vår Meny</h2>
+            
+            <!-- Pizza Category -->
+            <div class="category">
+                <h3>🍕 PIZZA</h3>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="item-header">
+                            <h4>Margherita</h4>
+                            <span class="price">149 kr</span>
+                        </div>
+                        <p>Tomatsaus, ost, oregano</p>
+                        <button class="add-to-cart" onclick="addToCart('Margherita', 149)">Legg til</button>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <div class="item-header">
+                            <h4>Pepperoni</h4>
+                            <span class="price">169 kr</span>
+                        </div>
+                        <p>Tomatsaus, ost, pepperoni</p>
+                        <button class="add-to-cart" onclick="addToCart('Pepperoni', 169)">Legg til</button>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <div class="item-header">
+                            <h4>Kebabpizza</h4>
+                            <span class="price">189 kr</span>
+                        </div>
+                        <p>Tomatsaus, ost, kebabkjøtt, salat</p>
+                        <button class="add-to-cart" onclick="addToCart('Kebabpizza', 189)">Legg til</button>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <div class="item-header">
+                            <h4>Dino Spesial</h4>
+                            <span class="price">199 kr</span>
+                        </div>
+                        <p>Tomatsaus, ost, kjøttdeig, bacon, løk</p>
+                        <button class="add-to-cart" onclick="addToCart('Dino Spesial', 199)">Legg til</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kebab Category -->
+            <div class="category">
+                <h3>🥙 KEBAB</h3>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="item-header">
+                            <h4>Kebab i brød</h4>
+                            <span class="price">159 kr</span>
+                        </div>
+                        <p>Kebabkjøtt, salat, dressing i pitabrød</p>
+                        <button class="add-to-cart" onclick="addToCart('Kebab i brød', 159)">Legg til</button>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <div class="item-header">
+                            <h4>Kebabtallerken</h4>
+                            <span class="price">179 kr</span>
+                        </div>
+                        <p>Kebabkjøtt, pommes frites, salat</p>
+                        <button class="add-to-cart" onclick="addToCart('Kebabtallerken', 179)">Legg til</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Section -->
+    <section id="order" class="order-section">
+        <div class="container">
+            <h2>Bestill Online</h2>
+            
+            <div class="order-container">
+                <div class="cart-section">
+                    <h3>Handlekurv</h3>
+                    <div id="cart-items" class="cart-items">
+                        <p class="empty-cart">Handlekurven er tom</p>
+                    </div>
+                    <div class="cart-total">
+                        <strong>Total: <span id="total-price">0</span> kr</strong>
+                    </div>
+                </div>
+                
+                <div class="customer-info">
+                    <h3>Kundeadgang</h3>
+                    <form id="order-form">
+                        <input type="text" placeholder="Fullt navn" required>
+                        <input type="tel" placeholder="Telefonnummer" required>
+                        <input type="text" placeholder="Adresse (for levering)" required>
+                        
+                        <div class="delivery-options">
+                            <label><input type="radio" name="delivery" checked> Levering (+49 kr)</label>
+                            <label><input type="radio" name="delivery"> Hente i butikk</label>
+                        </div>
+                        
+                        <textarea placeholder="Spesielle ønsker (valgfritt)"></textarea>
+                        
+                        <button type="submit" class="submit-order">
+                            FULLFØR BESTILLING - <span id="order-total">0</span> kr
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2>Kontakt Oss</h2>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <h3>📍 Adresse</h3>
+                    <p>Haavard Martinsens vei 38<br>0978 Oslo</p>
+                </div>
+                <div class="contact-item">
+                    <h3>📞 Telefon</h3>
+                    <p><a href="tel:+4722222222">22 22 22 22</a></p>
+                </div>
+                <div class="contact-item">
+                    <h3>🕐 Åpningstider</h3>
+                    <p>Alle dager: 11:00 - 23:00</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2024 Dino's Pizza Stovner. Alle rettigheter reservert.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
